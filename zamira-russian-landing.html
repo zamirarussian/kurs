@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zamira Russian — Rus tilida gapirish kursi</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #E91B8C;
+    --pink-light: #F04BA0;
+    --purple: #6355CC;
+    --purple-dark: #4A3FA8;
+    --purple-deep: #3A2F8A;
+    --bg: #EBE7F7;
+    --bg2: #F3EEFA;
+    --white: #FFFFFF;
+    --dark-text: #1E1A3A;
+    --muted: #8A82AF;
+    --green: #5DBF8A;
+    --gold: #F5C842;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark-text);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(235,231,247,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(99,85,204,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--purple-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--pink); }
+
+  .nav-btn {
+    background: var(--pink);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .nav-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 100px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #EBE7F7 0%, #F5E8F3 50%, #E8EAF7 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(233,27,140,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(99,85,204,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pink);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; background: var(--white); border-radius: 50%; display: inline-block; animation: pulse 1.5s ease infinite; }
+
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(42px, 7.5vw, 90px);
+    font-weight: 900;
+    line-height: 1.0;
+    max-width: 750px;
+    color: var(--dark-text);
+    animation: fadeUp 0.6s 0.1s ease both;
+    position: relative; z-index: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero h1 em { color: var(--pink); font-style: normal; }
+
+  .hero-sub {
+    font-size: clamp(15px, 1.8vw, 19px);
+    color: var(--muted);
+    max-width: 500px;
+    margin-top: 20px;
+    line-height: 1.65;
+    animation: fadeUp 0.6s 0.2s ease both;
+    position: relative; z-index: 1;
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--purple);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(99,85,204,0.35);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(99,85,204,0.45); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--purple-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 2px solid rgba(99,85,204,0.25);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .btn-ghost:hover { border-color: var(--purple); background: rgba(99,85,204,0.06); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    animation: fadeIn 1s 0.8s ease both; z-index: 1;
+  }
+
+  .scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, transparent, var(--muted)); animation: scrollLine 1.5s ease infinite; }
+
+  /* ── STAT BAR ── */
+  .stat-bar { display: flex; background: var(--purple); }
+
+  .stat-item { flex: 1; padding: 28px 32px; border-right: 1px solid rgba(255,255,255,0.12); }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px; font-weight: 900;
+    color: var(--white); line-height: 1; margin-bottom: 6px;
+  }
+
+  .stat-num span { color: #F07ABE; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+  @media(max-width: 640px) {
+    .stat-bar { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+
+  /* ── SECTIONS ── */
+  .section-label {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--pink); margin-bottom: 14px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 4.5vw, 54px);
+    font-weight: 900; line-height: 1.1; margin-bottom: 48px;
+    letter-spacing: -0.02em; color: var(--dark-text);
+  }
+
+  /* ── STEPS ── */
+  .steps-section { padding: 80px 6vw; background: var(--bg2); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .step-card {
+    background: var(--white); padding: 36px 28px; border-radius: 20px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(99,85,204,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1.5px solid rgba(99,85,204,0.08);
+  }
+
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(99,85,204,0.15); }
+
+  .step-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 56px; font-weight: 900;
+    color: rgba(99,85,204,0.1); line-height: 1; margin-bottom: 18px;
+  }
+
+  .step-text { font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--dark-text); }
+
+  /* ── RESULTS ── */
+  .results-section { padding: 80px 6vw; background: var(--purple-deep); }
+  .results-section .section-label { color: #F07ABE; }
+  .results-section .section-title { color: var(--white); }
+
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  @media(max-width: 640px) { .results-grid { grid-template-columns: 1fr; } }
+
+  .result-card { border-radius: 24px; padding: 40px 36px; }
+
+  .result-card.beginner {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(233,27,140,0.25);
+  }
+
+  .result-card.intermediate {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(93,191,138,0.3);
+  }
+
+  .result-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .beginner .result-tag { background: rgba(233,27,140,0.2); color: #F07ABE; }
+  .intermediate .result-tag { background: rgba(93,191,138,0.2); color: var(--green); }
+
+  .result-level { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 8px; font-weight: 600; }
+
+  .result-card h3 {
+    font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 900;
+    margin-bottom: 24px; line-height: 1.2; color: var(--white);
+  }
+
+  .result-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .result-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.4; font-weight: 600;
+  }
+
+  .result-list li::before {
+    content: '✓'; font-size: 10px; font-weight: 900; flex-shrink: 0; margin-top: 2px;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .beginner .result-list li::before { background: rgba(233,27,140,0.25); color: #F07ABE; }
+  .intermediate .result-list li::before { background: rgba(93,191,138,0.25); color: var(--green); }
+
+  /* ── TARIF ── */
+  .tarif-section { padding: 80px 6vw; background: var(--bg); }
+
+  .tarif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
+
+  @media(max-width: 640px) { .tarif-grid { grid-template-columns: 1fr; } }
+
+  .tarif-card { border-radius: 24px; padding: 40px 36px; position: relative; overflow: hidden; }
+
+  .tarif-card.mustaqil {
+    background: var(--white);
+    border: 1.5px solid rgba(99,85,204,0.12);
+    box-shadow: 0 4px 24px rgba(99,85,204,0.06);
+  }
+
+  .tarif-card.birgalikda {
+    background: var(--purple);
+    box-shadow: 0 8px 40px rgba(99,85,204,0.35);
+  }
+
+  .tarif-card.birgalikda::before {
+    content: 'MASHHUR';
+    position: absolute; top: 20px; right: 20px;
+    background: var(--pink); color: var(--white);
+    font-size: 10px; font-weight: 900; letter-spacing: 0.1em;
+    padding: 5px 12px; border-radius: 100px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .tarif-name { font-family: 'Montserrat', sans-serif; font-size: 30px; font-weight: 900; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .mustaqil .tarif-name { color: var(--dark-text); }
+  .birgalikda .tarif-name { color: var(--white); }
+
+  .tarif-spots { font-size: 13px; font-weight: 800; margin-bottom: 28px; }
+  .mustaqil .tarif-spots { color: var(--purple); }
+  .birgalikda .tarif-spots { color: #FFE08A; }
+
+  .tarif-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+
+  .tarif-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; line-height: 1.4; font-weight: 600;
+  }
+
+  .mustaqil .tarif-features li { color: #5A5280; }
+  .birgalikda .tarif-features li { color: rgba(255,255,255,0.85); }
+
+  .tarif-features li .check {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+  }
+
+  .mustaqil .check { background: rgba(99,85,204,0.1); color: var(--purple); }
+  .birgalikda .check { background: var(--pink); color: var(--white); }
+
+  .tarif-divider { height: 1px; margin: 14px 0; }
+  .mustaqil .tarif-divider { background: rgba(99,85,204,0.1); }
+  .birgalikda .tarif-divider { background: rgba(255,255,255,0.15); }
+
+  .tarif-extra {
+    font-size: 11px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 6px; font-family: 'Montserrat', sans-serif;
+  }
+
+  .mustaqil .tarif-extra { color: var(--purple); }
+  .birgalikda .tarif-extra { color: #F07ABE; }
+
+  .tarif-cta {
+    width: 100%; padding: 15px; border-radius: 14px;
+    font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 900;
+    cursor: pointer; border: none; transition: all 0.2s;
+    text-align: center; text-decoration: none; display: block;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  .mustaqil .tarif-cta {
+    background: rgba(99,85,204,0.1); color: var(--purple);
+    border: 1.5px solid rgba(99,85,204,0.2);
+  }
+
+  .mustaqil .tarif-cta:hover { background: rgba(99,85,204,0.16); }
+
+  .birgalikda .tarif-cta {
+    background: var(--pink); color: var(--white);
+    box-shadow: 0 4px 24px rgba(233,27,140,0.4);
+  }
+
+  .birgalikda .tarif-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(233,27,140,0.5); }
+
+  /* ── BONUS ── */
+  .bonus-section { padding: 80px 6vw; background: var(--bg2); }
+
+  .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; }
+
+  @media(max-width: 580px) { .bonus-grid { grid-template-columns: 1fr; } }
+
+  .bonus-card {
+    border-radius: 20px; padding: 32px 28px;
+    background: var(--white); border: 1.5px solid rgba(99,85,204,0.1);
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(99,85,204,0.07);
+    transition: transform 0.25s;
+  }
+
+  .bonus-card:hover { transform: translateY(-3px); }
+
+  .bonus-card::before {
+    content: 'BONUS'; position: absolute; top: 0; right: 0;
+    background: var(--pink); color: var(--white);
+    font-size: 10px; font-weight: 900; letter-spacing: 0.1em;
+    padding: 6px 14px; border-bottom-left-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .bonus-was { font-size: 13px; color: var(--muted); text-decoration: line-through; margin-bottom: 3px; font-weight: 700; }
+  .bonus-free { font-size: 11px; font-weight: 900; color: var(--pink); margin-bottom: 18px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Montserrat', sans-serif; }
+
+  .bonus-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 900; line-height: 1.2; margin-bottom: 12px; color: var(--dark-text); }
+
+  .bonus-items { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+  .bonus-items li { font-size: 13px; color: var(--muted); padding-left: 14px; position: relative; font-weight: 600; }
+  .bonus-items li::before { content: '·'; position: absolute; left: 0; color: var(--pink); font-weight: 900; }
+
+  /* ── FOOTER CTA ── */
+  .footer-cta {
+    padding: 100px 6vw; text-align: center;
+    background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple-dark) 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .footer-cta::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(233,27,140,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .footer-cta h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(32px, 5.5vw, 64px); font-weight: 900; line-height: 1.1;
+    margin-bottom: 16px; position: relative; color: var(--white); letter-spacing: -0.02em;
+  }
+
+  .footer-cta p { color: rgba(255,255,255,0.55); font-size: 16px; margin-bottom: 40px; position: relative; font-weight: 600; }
+
+  .footer-cta .btn-primary {
+    background: var(--pink); box-shadow: 0 8px 32px rgba(233,27,140,0.45);
+    font-size: 16px; padding: 18px 48px; position: relative;
+  }
+
+  .footer-cta .btn-primary:hover { box-shadow: 0 12px 48px rgba(233,27,140,0.6); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Zamira <span>Russian</span></a>
+  <a href="#tarif" class="nav-btn">Kursga yozilish</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span></span> 2 oylik intensiv kurs</div>
+  <h1>Rus tilida<br><em>ravon</em><br>gapiring</h1>
+  <p class="hero-sub">10 yillik tajribaga ega Zamira Turganbayeva bilan — 60 kunda noldan rus tilida gapirish darajasigacha!</p>
+  <div class="hero-cta">
+    <a href="https://forms.gle/SAow1PTKBv5mx8qP7" target="_blank" class="btn-primary">Kursga yozilish →</a>
+    <a href="#kurs" class="btn-ghost">Kurs haqida</a>
+  </div>
+  <div class="hero-scroll">
+    <span>pastga</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">2 <span>oy</span></div>
+    <div class="stat-label">kurs davomiyligi</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">1000<span>+</span></div>
+    <div class="stat-label">lug'at so'zlari</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">40<span>+</span></div>
+    <div class="stat-label">audio materiallar</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">10</div>
+    <div class="stat-label">kishilik guruh</div>
+  </div>
+</div>
+
+<!-- STEPS -->
+<section class="steps-section" id="kurs">
+  <div class="section-label">Kurs jarayoni</div>
+  <h2 class="section-title reveal">Kursda<br>nimalar bo'ladi</h2>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <div class="step-text">Darajangizni aniqlaymiz va to'g'ri yo'nalish tanlaymiz</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <div class="step-text">10 kishilik kichik guruhga qo'shilasiz</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <div class="step-text">Barcha materiallarga to'liq dostup ochiladi</div>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">04</div>
+      <div class="step-text">2 oy davomida qattiq, natijaviy mehnat bo'ladi</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section" id="natija">
+  <div class="section-label">2 oydan keyin</div>
+  <h2 class="section-title reveal">Siz qayerda<br>bo'lasiz?</h2>
+  <div class="results-grid">
+    <div class="result-card beginner reveal">
+      <span class="result-tag">Boshlang'ichlar</span>
+      <p class="result-level">0 darajadan →</p>
+      <h3>A2 darajaga chiqasiz</h3>
+      <ul class="result-list">
+        <li>Rus tilida murojaat qilishni boshlaysiz</li>
+        <li>Ehtiyojlaringizni ayta olasiz</li>
+        <li>Tushunishingiz sezilarli yaxshilanadi</li>
+      </ul>
+    </div>
+    <div class="result-card intermediate reveal">
+      <span class="result-tag">O'rta daraja</span>
+      <p class="result-level">A1 darajadan →</p>
+      <h3>Ravon gapirib boshlaysiz</h3>
+      <ul class="result-list">
+        <li>Tez gaplarni tushuna olasiz</li>
+        <li>Gap tuzish osonlashadi</li>
+        <li>O'zingizga bo'lgan ishonch ortadi</li>
+        <li>Kamida 1000 ta so'zni suhbatda qo'llaysiz</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TARIF -->
+<section class="tarif-section" id="tarif">
+  <div class="section-label">Tariflar</div>
+  <h2 class="section-title reveal">O'zingizga mos<br>yo'nalishni tanlang</h2>
+  <div class="tarif-grid">
+    <div class="tarif-card mustaqil reveal">
+      <div class="tarif-name">Mustaqil</div>
+      <div class="tarif-spots">140 ta joy bor</div>
+      <ul class="tarif-features">
+        <li><span class="check">✓</span> 2 oy davom etadi</li>
+        <li><span class="check">✓</span> Kunlik mashqlar to'plami</li>
+        <li><span class="check">✓</span> 1000+ lug'at</li>
+        <li><span class="check">✓</span> 40+ audio material</li>
+        <li><span class="check">✓</span> Videodarslar</li>
+        <li><span class="check">✓</span> 20+ promtlar</li>
+        <li><span class="check">✓</span> 5 ta kino</li>
+        <li><span class="check">✓</span> Zamira bilan jonli efir</li>
+      </ul>
+      <a href="https://forms.gle/SAow1PTKBv5mx8qP7" target="_blank" class="tarif-cta">Yozilish →</a>
+    </div>
+    <div class="tarif-card birgalikda reveal">
+      <div class="tarif-name">Birgalikda</div>
+      <div class="tarif-spots">⚡ Faqat 20 ta joy bor</div>
+      <ul class="tarif-features">
+        <li><span class="check">✓</span> 2 oy davom etadi</li>
+        <li><span class="check">✓</span> Kunlik mashqlar to'plami</li>
+        <li><span class="check">✓</span> 1000+ lug'at</li>
+        <li><span class="check">✓</span> 40+ audio material</li>
+        <li><span class="check">✓</span> Videodarslar</li>
+        <li><span class="check">✓</span> 20+ promtlar</li>
+        <li><span class="check">✓</span> 5 ta kino</li>
+        <li><span class="check">✓</span> Zamira bilan jonli efir</li>
+        <div class="tarif-divider"></div>
+        <div class="tarif-extra">+ Qo'shimcha:</div>
+        <li><span class="check">✓</span> Kurator bilan haftada 2 marta jonli dars</li>
+        <li><span class="check">✓</span> Kurator tekshiruvi</li>
+        <li><span class="check">✓</span> Haftalik va oylik testlar</li>
+        <li><span class="check">✓</span> Individual yondashuv — muammoyingizni hal qilmaguncha qo'ymaymiz</li>
+      </ul>
+      <a href="https://forms.gle/SAow1PTKBv5mx8qP7" target="_blank" class="tarif-cta">Yozilish →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSLAR -->
+<section class="bonus-section" id="bonus">
+  <div class="section-label">Bonuslar</div>
+  <h2 class="section-title reveal">Kurs bilan birga<br>bepul olasiz</h2>
+  <div class="bonus-grid">
+    <div class="bonus-card reveal">
+      <div class="bonus-was">100 000 so'm</div>
+      <div class="bonus-free">Bepul — Bonus</div>
+      <div class="bonus-title">Gap tuzish formulasi darsi</div>
+      <p style="font-size:14px; color:var(--muted); line-height:1.5; font-weight:600;">Rus tilida to'g'ri va tez gap tuzishning asosiy formulalari — birinchi kundan qo'llay boshlaysiz.</p>
+    </div>
+    <div class="bonus-card reveal">
+      <div class="bonus-was">200 000 so'm</div>
+      <div class="bonus-free">Bepul — Bonus</div>
+      <div class="bonus-title">Rus tili Foundation kursi</div>
+      <ul class="bonus-items">
+        <li>Rod (jins)</li>
+        <li>Чей — kimniki?</li>
+        <li>У меня — menda bor</li>
+        <li>Ko'plik son</li>
+        <li>Sanoq sonlar</li>
+        <li>Sifatlar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2 class="reveal">Bugun boshlang.<br><span style="color:#F07ABE;">Joylar cheklangan.</span></h2>
+  <p class="reveal">Mustaqil — 140 ta joy &nbsp;·&nbsp; Birgalikda — faqat 20 ta joy</p>
+  <a href="#tarif" class="btn-primary reveal">Kursga yozilish →</a>
+</section>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
